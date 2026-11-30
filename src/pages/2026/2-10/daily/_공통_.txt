@@ -26,7 +26,16 @@ https://sungil-i.github.io/2026/2-10/
 
 -----
 
+📢 공지사항
 
+2차 정기시험 학습 내용입니다.
+유인물 내용과 같습니다.
+https://sungil-i.github.io/2026/2-10/test/2_test4_final/
+
+C# 온라인 컴파일러를 사용해서 코드를 실행하세요.
+https://www.onlinegdb.com/online_csharp_compiler
+
+---
 
 < 깃허브 링크 >
 https://github.com/unity-2026
