@@ -204,37 +204,34 @@ class Program
 ```csharp
 using System;
 
-namespace HelloWorld
+// 1. 클래스 설계 (설계도 정의)
+public class Pet
 {
-    // 1. 클래스 설계 (설계도 정의)
-    public class Pet
-    {
-        public string Name;
-        public int Price;
+    public string Name;
+    public int Price;
 
-        public void ShowInfo()
-        {
-            Console.WriteLine($"펫 이름: {Name}, 가격: {Price}골드");
-        }
+    public void ShowInfo()
+    {
+        Console.WriteLine($"펫 이름: {Name}, 가격: {Price}골드");
     }
+}
 
-    class Program
+class Program
+{
+    static void Main()
     {
-        static void Main()
-        {
-            // 2. 인스턴스 생성 (new 키워드로 실제 객체 2개 생성)
-            Pet myPet = new Pet();
-            myPet.Name = "Skittles";
-            myPet.Price = 500;
+        // 2. 인스턴스 생성 (new 키워드로 실제 객체 2개 생성)
+        Pet myPet = new Pet();
+        myPet.Name = "Skittles";
+        myPet.Price = 500;
 
-            Pet friendPet = new Pet();
-            friendPet.Name = "Kiwi";
-            friendPet.Price = 800;
+        Pet friendPet = new Pet();
+        friendPet.Name = "Kiwi";
+        friendPet.Price = 800;
 
-            // 3. 각 인스턴스의 멤버 함수 호출
-            myPet.ShowInfo();
-            friendPet.ShowInfo();
-        }
+        // 3. 각 인스턴스의 멤버 함수 호출
+        myPet.ShowInfo();
+        friendPet.ShowInfo();
     }
 }
 ```
@@ -275,60 +272,57 @@ namespace HelloWorld
 ```csharp
 using System;
 
-namespace HelloWorld
+public class Pet
 {
-    public class Pet
+    // 멤버 변수 (데이터)
+    public string Name;
+    public int Hp;
+
+    // 생성자 1: 매개변수가 없는 기본 생성자
+    public Pet()
     {
-        // 멤버 변수 (데이터)
-        public string Name;
-        public int Hp;
-
-        // 생성자 1: 매개변수가 없는 기본 생성자
-        public Pet()
-        {
-            this.Name = "이름없음";
-            this.Hp = 100;
-            Console.WriteLine("기본 펫 객체 생성!");
-        }
-
-        // 생성자 2 (오버로드): string 매개변수 1개를 받는 생성자
-        public Pet(string name)
-        {
-            this.Name = name; // this.Name은 멤버 변수, name은 전달받은 매개변수
-            this.Hp = 100;
-            Console.WriteLine($"객체 생성! 나의 이름은 {Name} 입니다.");
-        }
-
-        // 생성자 3 (오버로드): string, int 매개변수 2개를 받는 생성자
-        public Pet(string name, int hp)
-        {
-            this.Name = name;
-            this.Hp = hp;
-            Console.WriteLine($"객체 생성! 이름: {Name}, 체력: {Hp}");
-        }
-
-        // 일반 멤버 함수 (기능)
-        public void WhoAreYou()
-        {
-            Console.WriteLine($"나의 이름은 {Name} 입니다.");
-        }
+        this.Name = "이름없음";
+        this.Hp = 100;
+        Console.WriteLine("기본 펫 객체 생성!");
     }
 
-    class Program
+    // 생성자 2 (오버로드): string 매개변수 1개를 받는 생성자
+    public Pet(string name)
     {
-        static void Main()
-        {
-            // 1. 매개변수 없이 호출 -> 생성자 1 실행
-            Pet p1 = new Pet();
-            p1.Name = "Skittles";
-            p1.WhoAreYou();
+        this.Name = name; // this.Name은 멤버 변수, name은 전달받은 매개변수
+        this.Hp = 100;
+        Console.WriteLine($"객체 생성! 나의 이름은 {Name} 입니다.");
+    }
 
-            // 2. 문자열 1개를 넘겨 호출 -> 생성자 2 실행
-            Pet p2 = new Pet("Kiwi");
+    // 생성자 3 (오버로드): string, int 매개변수 2개를 받는 생성자
+    public Pet(string name, int hp)
+    {
+        this.Name = name;
+        this.Hp = hp;
+        Console.WriteLine($"객체 생성! 이름: {Name}, 체력: {Hp}");
+    }
 
-            // 3. 문자열과 정수를 넘겨 호출 -> 생성자 3 실행
-            Pet p3 = new Pet("Dragon", 500);
-        }
+    // 일반 멤버 함수 (기능)
+    public void WhoAreYou()
+    {
+        Console.WriteLine($"나의 이름은 {Name} 입니다.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // 1. 매개변수 없이 호출 -> 생성자 1 실행
+        Pet p1 = new Pet();
+        p1.Name = "Skittles";
+        p1.WhoAreYou();
+
+        // 2. 문자열 1개를 넘겨 호출 -> 생성자 2 실행
+        Pet p2 = new Pet("Kiwi");
+
+        // 3. 문자열과 정수를 넘겨 호출 -> 생성자 3 실행
+        Pet p3 = new Pet("Dragon", 500);
     }
 }
 ```
@@ -384,73 +378,70 @@ flowchart TD
 ```csharp
 using System;
 
-namespace HelloWorld
+// 부모 클래스
+public class Pet
 {
-    // 부모 클래스
-    public class Pet
+    public string Name;
+
+    public Pet()
     {
-        public string Name;
-
-        public Pet()
-        {
-            Console.WriteLine("객체 생성!");
-        }
-
-        public Pet(string name)
-        {
-            this.Name = name;
-            Console.WriteLine("객체 생성!");
-            Console.WriteLine($"나의 이름은 {Name} 입니다.");
-        }
-
-        public void WhoAreYou()
-        {
-            Console.WriteLine($"나의 이름은 {Name} 입니다.");
-        }
-
-        public void Move()
-        {
-            Console.WriteLine($"{Name}이/가 움직입니다.");
-        }
-
-        public void Sound()
-        {
-            Console.WriteLine($"{Name}이/가 소리를 냅니다.");
-        }
+        Console.WriteLine("객체 생성!");
     }
 
-    // 자식 클래스 1: Pet을 상속받음
-    public class Dog : Pet
+    public Pet(string name)
     {
-        // base()를 통해 부모 클래스(Pet)의 생성자를 호출
-        public Dog() : base() { }
-        public Dog(string name) : base(name) { }
+        this.Name = name;
+        Console.WriteLine("객체 생성!");
+        Console.WriteLine($"나의 이름은 {Name} 입니다.");
     }
 
-    // 자식 클래스 2: Pet을 상속받음
-    public class Frog : Pet
+    public void WhoAreYou()
     {
-        // 전달받은 name을 부모 생성자 Pet(string name)으로 넘겨줌
-        public Frog() : base() { }
-        public Frog(string name) : base(name) { }
+        Console.WriteLine($"나의 이름은 {Name} 입니다.");
     }
 
-    class Program
+    public void Move()
     {
-        static void Main()
-        {
-            // Dog 인스턴스 생성 (기본 생성자 사용)
-            Dog myDog = new Dog();
-            myDog.Name = "멍멍이";
-            myDog.WhoAreYou();
-            myDog.Move();
-            myDog.Sound();
+        Console.WriteLine($"{Name}이/가 움직입니다.");
+    }
 
-            // Frog 인스턴스 생성 (이름을 넘기는 생성자 사용)
-            Frog myFrog = new Frog("개굴");
-            myFrog.Move();
-            myFrog.Sound();
-        }
+    public void Sound()
+    {
+        Console.WriteLine($"{Name}이/가 소리를 냅니다.");
+    }
+}
+
+// 자식 클래스 1: Pet을 상속받음
+public class Dog : Pet
+{
+    // base()를 통해 부모 클래스(Pet)의 생성자를 호출
+    public Dog() : base() { }
+    public Dog(string name) : base(name) { }
+}
+
+// 자식 클래스 2: Pet을 상속받음
+public class Frog : Pet
+{
+    // 전달받은 name을 부모 생성자 Pet(string name)으로 넘겨줌
+    public Frog() : base() { }
+    public Frog(string name) : base(name) { }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Dog 인스턴스 생성 (기본 생성자 사용)
+        Dog myDog = new Dog();
+        myDog.Name = "멍멍이";
+        myDog.WhoAreYou();
+        myDog.Move();
+        myDog.Sound();
+
+        // Frog 인스턴스 생성 (이름을 넘기는 생성자 사용)
+        Frog myFrog = new Frog("개굴");
+        myFrog.Move();
+        myFrog.Sound();
     }
 }
 ```
@@ -510,77 +501,74 @@ flowchart TD
 ```csharp
 using System;
 
-namespace HelloWorld
+// 부모 클래스
+public class Animal
 {
-    // 부모 클래스
-    public class Animal
+    public string Name;
+
+    public Animal(string name)
     {
-        public string Name;
-
-        public Animal(string name)
-        {
-            this.Name = name;
-            Console.WriteLine($"{Name} 인스턴스를 생성했습니다.");
-        }
-
-        // virtual: 자식에게 수정 권한 부여
-        public virtual void Move()
-        {
-            Console.WriteLine("움직인다..");
-        }
-
-        public virtual void Sound()
-        {
-            Console.WriteLine("소리를 낸다!");
-        }
+        this.Name = name;
+        Console.WriteLine($"{Name} 인스턴스를 생성했습니다.");
     }
 
-    // 자식 클래스 1: Cat
-    public class Cat : Animal
+    // virtual: 자식에게 수정 권한 부여
+    public virtual void Move()
     {
-        public Cat(string name) : base(name) { }
-
-        // override: 부모의 Move()와 Sound()를 고양이 방식으로 재정의
-        public override void Move()
-        {
-            Console.WriteLine("네발로 걸어간다..");
-        }
-
-        public override void Sound()
-        {
-            Console.WriteLine("야옹!!");
-        }
+        Console.WriteLine("움직인다..");
     }
 
-    // 자식 클래스 2: Bird
-    public class Bird : Animal
+    public virtual void Sound()
     {
-        public Bird(string name) : base(name) { }
+        Console.WriteLine("소리를 낸다!");
+    }
+}
 
-        // override: 부모의 Move()와 Sound()를 새 방식으로 재정의
-        public override void Move()
-        {
-            Console.WriteLine("훨훨 날아서 간다..");
-        }
+// 자식 클래스 1: Cat
+public class Cat : Animal
+{
+    public Cat(string name) : base(name) { }
 
-        public override void Sound()
-        {
-            Console.WriteLine("짹짹!!");
-        }
+    // override: 부모의 Move()와 Sound()를 고양이 방식으로 재정의
+    public override void Move()
+    {
+        Console.WriteLine("네발로 걸어간다..");
     }
 
-    class Program
+    public override void Sound()
     {
-        static void Main()
-        {
-            Cat myCat = new Cat("헬로키티");
-            myCat.Move();
-            myCat.Sound();
+        Console.WriteLine("야옹!!");
+    }
+}
 
-            Bird myBird = new Bird("앵그리버드");
-            myBird.Move();
-            myBird.Sound();
-        }
+// 자식 클래스 2: Bird
+public class Bird : Animal
+{
+    public Bird(string name) : base(name) { }
+
+    // override: 부모의 Move()와 Sound()를 새 방식으로 재정의
+    public override void Move()
+    {
+        Console.WriteLine("훨훨 날아서 간다..");
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("짹짹!!");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Cat myCat = new Cat("헬로키티");
+        myCat.Move();
+        myCat.Sound();
+
+        Bird myBird = new Bird("앵그리버드");
+        myBird.Move();
+        myBird.Sound();
     }
 }
 ```
